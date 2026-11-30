@@ -29,4 +29,6 @@ Pages: `/`, `/references`, `/resume`, `/maxwell-wovchko.vcf` (save contact) and 
 
 ## Deploy
 
-Vercel project `maxwell-summit` (team maxwell-3576), root directory `maxwellwovchko`, production branch `claude/project-thread-1rbenm`. Pushing to that branch deploys. No npm install is needed.
+Live at https://maxwellwovchko.vercel.app (the old maxwell-summit.vercel.app address redirects there).
+
+Vercel project `maxwellwovchko` (team maxwell-3576), root directory `maxwellwovchko`, production branch `claude/project-thread-1rbenm`. Pushing to that branch deploys. No npm install is needed.
