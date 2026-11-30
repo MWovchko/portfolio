@@ -12,7 +12,7 @@ It is its own Vercel project and does not touch the main portfolio at maxwell-wo
 | "Sound familiar?" | Problem + stakes | The villain is flakiness. Its costs get struck through as you scroll |
 | "Case in point" | Guide (authority) | The DarkDorms story. Scrolling slides the strip under the door and the room goes dark |
 | "Proof, not promises" | Guide (empathy + authority) | Track record, skills, and a link to references |
-| "Three steps. No chasing." | Plan + agreement | Email, a 15-minute call, the work gets done. Three promises underneath |
+| "Three steps. No chasing." | Plan + agreement | Email, a 15-minute call, the work gets done. Two promises underneath |
 | "Let's talk" | Call to action + success | Email (direct), résumé (transitional), copy email, save contact |
 
 The controlling idea everything has to support: **Show up prepared. Finish what you start.**

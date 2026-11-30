@@ -141,7 +141,7 @@ export const plan = {
     { title: "We talk for 15 minutes", body: "You tell me what “done” looks like. I’ll tell you honestly if I’m the right fit." },
     { title: "I get it done", body: "You hear how it’s going before you have to ask, and the work gets finished." },
   ],
-  promises: ["I reply within a day", "I tell you the truth about what I can do", "I finish what I start"],
+  promises: ["I tell you the truth about what I can do", "I finish what I start"],
 };
 
 // CALL TO ACTION + SUCCESS.
