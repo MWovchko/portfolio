@@ -1,0 +1,9 @@
+{
+  "name": "maxwellwovchko",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "render": "node build.mjs && node tools/render.cjs"
+  }
+}
