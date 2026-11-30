@@ -143,7 +143,7 @@ const doorSvg = `<svg viewBox="0 0 420 520" role="img" aria-label="A dorm room d
 
 const annArrow = (d1, d2) => `<svg viewBox="0 0 70 40" aria-hidden="true"><path d="${d1}"/><path d="${d2}"/></svg>`;
 
-const home = `${head({ title: `${me.name} · Student founder`, path: "/" })}
+const home = `${head({ title: `${me.name} · College student at ORU`, path: "/" })}
 <body>
 ${nav}
 <main>
@@ -422,6 +422,9 @@ ${nav}
     </ul>
   </header>
   <section class="r-sec"><h2>Looking for</h2><p>${esc(resume.lookingFor)}</p></section>
+  <section class="r-sec"><h2>Education</h2><div>${resume.education
+    .map((e) => `<div class="r-item"><span class="when">${esc(e.date)}</span><h3>${esc(e.school)}</h3><p>${esc(e.detail)} · ${esc(e.place)}</p></div>`)
+    .join("")}</div></section>
   <section class="r-sec"><h2>Experience</h2><div>
     ${resume.experience
       .map(
@@ -431,9 +434,6 @@ ${nav}
       )
       .join("\n    ")}
   </div></section>
-  <section class="r-sec"><h2>Education</h2><div>${resume.education
-    .map((e) => `<div class="r-item"><span class="when">${esc(e.date)}</span><h3>${esc(e.school)}</h3><p>${esc(e.detail)} · ${esc(e.place)}</p></div>`)
-    .join("")}</div></section>
   <section class="r-sec"><h2>Skills</h2><dl>${Object.entries(resume.skills)
     .map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`)
     .join("")}</dl></section>
@@ -470,7 +470,7 @@ html,body{width:1200px;height:630px;overflow:hidden}
   <div>
     <p class="who">${esc(me.name)}</p>
     <h1>You bring the goal.<br>I’ll bring the<br><em>follow-through.</em></h1>
-    <p class="meta">Student founder · Oral Roberts University</p>
+    <p class="meta">College freshman · Oral Roberts University</p>
   </div>
   <div class="pic"><div class="a"></div><img src="/assets/maxwell-suit.webp" alt=""></div>
 </div>
@@ -507,13 +507,13 @@ const vcf = [
   "VERSION:3.0",
   "N:Wovchko;Maxwell;;;",
   `FN:${me.name}`,
-  "ORG:DarkDorms",
-  "TITLE:Founder",
+  "ORG:Oral Roberts University",
+  "TITLE:Student",
   `EMAIL;TYPE=INTERNET:${me.email}`,
   me.phone ? `TEL;TYPE=CELL:${tel}` : "",
   `URL:${site.url}`,
   "ADR;TYPE=HOME:;;;Tulsa;OK;;USA",
-  "NOTE:Student founder at Oral Roberts University\\, Class of 2030.",
+  "NOTE:Class of 2030. Founder of DarkDorms. Looking for a Summer 2027 internship or part-time work.",
   "END:VCARD",
 ]
   .filter(Boolean)

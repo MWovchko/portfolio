@@ -9,7 +9,7 @@ export const site = {
   url: "https://maxwellwovchko.vercel.app",
   title: "Maxwell Wovchko",
   description:
-    "Student founder at Oral Roberts University who shows up prepared, does the work and keeps you posted. Open to internships, part-time roles and projects.",
+    "College freshman at Oral Roberts University who shows up prepared, does the work and keeps people posted. Looking for a Summer 2027 internship or part-time work.",
 };
 
 export const me = {
@@ -20,7 +20,7 @@ export const me = {
   city: "Tulsa, Oklahoma",
   hometown: "Brentwood, Tennessee",
   links: [
-    { label: "Instagram", href: "https://www.instagram.com/maxwell.wovchko/" },
+    { label: "Instagram", href: "https://www.instagram.com/maxwellwovchko/" },
     { label: "GitHub", href: "https://github.com/MWovchko" },
     { label: "DarkDorms", href: "https://darkdorms.com" },
   ],
@@ -34,9 +34,9 @@ export const hero = {
   hello: "Hi, I\u2019m Maxwell.",
   headline: ["You bring the goal.", "I\u2019ll bring the", "follow-through."],
   highlight: "follow-through.",
-  sub: "I\u2019m a student founder at Oral Roberts University. I show up prepared, do the work and keep you posted, so what you need actually gets done.",
+  sub: "I’m a freshman at Oral Roberts University looking for an internship or part‑time job. I show up prepared and keep you posted, so you never have to chase me.",
   availability: "Open to internships for Summer 2027 and part\u2011time work now",
-  proof: ["Founder, DarkDorms", "Snare, Colt Cadets (DCI)", "ORU, Class of 2030"],
+  proof: ["ORU freshman, Class of 2030", "Founder, DarkDorms", "Snare, Colt Cadets (DCI)"],
   tieNote: "yes, the tie matches the website",
 };
 
@@ -82,6 +82,14 @@ export const record = {
     "In drum corps, if one person is off, the whole line hears it. That summer taught me to be the one who’s ready, and I’ve carried it into everything since.",
   items: [
     {
+      kind: "School",
+      role: "Freshman",
+      org: "Oral Roberts University",
+      when: "2026 – 2030",
+      where: "Tulsa, OK",
+      proof: "Full-time student, Class of 2030. Taking a full course load while running DarkDorms on the side.",
+    },
+    {
       kind: "Business",
       role: "Founder",
       org: "DarkDorms",
@@ -112,20 +120,11 @@ export const record = {
       where: "Franklin, TN",
       proof: "Played live at the brand’s events and gatherings.",
     },
-    {
-      kind: "School",
-      role: "Student",
-      org: "Oral Roberts University",
-      when: "2026 – 2030",
-      where: "Tulsa, OK",
-      proof: "Class of 2030. Balancing a full course load with running a business.",
-    },
   ],
   skills: [
     "Sales and customer care",
     "Pricing and Stripe checkout",
     "Websites and landing pages",
-    "Social media",
     "AI tools",
     "Event teams",
     "Snare, drum set and cajon",
@@ -137,9 +136,9 @@ export const plan = {
   label: "How it works",
   title: "Three steps. No chasing.",
   steps: [
-    { title: "Send me a note", body: "A job, a project, an event or just a question. Email is easiest." },
-    { title: "We talk for 15 minutes", body: "You tell me what “done” looks like. I’ll tell you honestly if I’m the right fit." },
-    { title: "I get it done", body: "You hear how it’s going before you have to ask, and the work gets finished." },
+    { title: "Send me a note", body: "Tell me about the internship, the job or the team. Email or text, whichever is easier." },
+    { title: "We talk for 15 minutes", body: "A quick call or coffee. You tell me what the role needs, and I’ll be honest about what I can bring." },
+    { title: "I show up ready", body: "I come prepared and ready to learn, and you hear how things are going before you have to ask." },
   ],
   promises: ["I tell you the truth about what I can do", "I keep you posted", "I finish what I start"],
 };
@@ -147,9 +146,9 @@ export const plan = {
 // CALL TO ACTION + SUCCESS.
 export const cta = {
   label: "Let’s talk",
-  title: "Have something that needs doing?",
+  title: "Have a spot on your team?",
   success:
-    "Picture it handled: the project finished, the event run smoothly, and someone you’d happily call again. It starts with a quick note.",
+    "Picture someone on your team you never have to chase: prepared on day one and still going strong at the end of the summer. It starts with a quick note.",
   direct: "Email me",
   transitional: "Download my résumé",
 };
@@ -157,8 +156,8 @@ export const cta = {
 // One-page résumé (also the downloadable PDF).
 export const resume = {
   summary:
-    "Student founder at Oral Roberts University. I started DarkDorms in my first semester and marched with a DCI drum corps. I show up prepared, do the work and keep people posted.",
-  lookingFor: "Internships (Summer 2027), part-time roles and projects in business, entrepreneurship and technology.",
+    "Freshman at Oral Roberts University, Class of 2030. I started DarkDorms in my first semester and marched snare with a DCI drum corps. I show up prepared, do the work and keep people posted.",
+  lookingFor: "A Summer 2027 internship or a part-time job during the school year, especially in business, entrepreneurship or technology.",
   experience: [
     {
       title: "Founder",
@@ -198,9 +197,9 @@ export const resume = {
       points: ["Played live at the brand’s events and gatherings."],
     },
   ],
-  education: [{ school: "Oral Roberts University", detail: "Undergraduate, Class of 2030", place: "Tulsa, OK", date: "2026 – 2030" }],
+  education: [{ school: "Oral Roberts University", detail: "Freshman, Class of 2030", place: "Tulsa, OK", date: "2026 – 2030" }],
   skills: {
-    Business: "Starting and running a business, sales and customer service, pricing, Stripe payments, social media marketing",
+    Business: "Starting and running a small business, sales and customer service, pricing, Stripe payments",
     Tech: "Websites and landing pages, AI tools, problem solving",
     Music: "Snare and marching percussion, drum set, cajon",
   },

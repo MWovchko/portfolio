@@ -122,7 +122,7 @@ section[id] { scroll-margin-top: 72px; }
   background: var(--peach); border-radius: 0.18em 0.5em 0.24em 0.42em;
   transform-origin: left center; transform: skewX(-10deg);
 }
-.sub { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: var(--ink-2); max-width: 520px; margin: 28px 0 34px; text-wrap: pretty; }
+.sub { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; color: var(--ink-2); max-width: 570px; margin: 28px 0 34px; text-wrap: pretty; }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .status { display: flex; align-items: center; gap: 10px; margin-top: 30px; font-size: 14.5px; color: var(--muted); }
 .status .dot { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #5d9a69; flex: none; }

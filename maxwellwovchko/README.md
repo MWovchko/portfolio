@@ -1,6 +1,8 @@
 # maxwellwovchko
 
-Maxwell's everyday portfolio, a short one-page site built on the StoryBrand framework. The visitor is the hero, Maxwell is the guide, and every section ends at one clear next step: email him.
+Maxwell's everyday portfolio, a short one-page site built on the StoryBrand framework. The visitor (someone hiring for an internship, a part-time job or a team) is the hero, Maxwell is the guide, and every section ends at one clear next step: email him.
+
+It should always read as a college freshman at Oral Roberts University looking for an internship or part-time work, never as a freelancer or contractor.
 
 It is its own Vercel project and does not touch the main portfolio at maxwell-wovchko.vercel.app.
 
@@ -12,8 +14,8 @@ It is its own Vercel project and does not touch the main portfolio at maxwell-wo
 | "Sound familiar?" | Problem + stakes | The villain is flakiness. Its costs get struck through as you scroll |
 | "Case in point" | Guide (authority) | The DarkDorms story. Scrolling slides the strip under the door and the room goes dark |
 | "Proof, not promises" | Guide (empathy + authority) | Track record, skills, and a link to references |
-| "Three steps. No chasing." | Plan + agreement | Email, a 15-minute call, the work gets done. Three promises underneath |
-| "Let's talk" | Call to action + success | Email (direct), résumé (transitional), copy email, save contact |
+| "Three steps. No chasing." | Plan + agreement | Send a note, talk for 15 minutes, he shows up ready. Three promises underneath |
+| "Let's talk" | Call to action + success | "Have a spot on your team?" Email or text (direct), résumé (transitional), copy, save contact |
 
 The controlling idea everything has to support: **Show up prepared. Finish what you start.**
 
