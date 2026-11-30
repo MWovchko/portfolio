@@ -29,6 +29,12 @@ const RESUME_PDF = "/assets/maxwell-wovchko-resume.pdf";
 const hasPdf = existsSync(root + "assets/maxwell-wovchko-resume.pdf");
 const resumeHref = hasPdf ? RESUME_PDF : "/resume";
 const mailto = `mailto:${me.email}?subject=${encodeURIComponent("Hi Maxwell")}`;
+// Phone links need the number in +1XXXXXXXXXX form.
+const telOf = (n = "") => {
+  const d = n.replace(/[^\d+]/g, "");
+  return d.startsWith("+") ? d : d.length === 10 ? "+1" + d : d;
+};
+const tel = telOf(me.phone);
 const year = new Date().getFullYear();
 
 const icon = {
@@ -276,13 +282,13 @@ ${nav}
         <p class="success" data-reveal style="--d:.12">${esc(cta.success)}</p>
         <div class="ctas" data-reveal style="--d:.18">
           <a class="btn magnetic" href="${mailto}">${esc(cta.direct)} <span class="chip">${icon.right}</span></a>
-          ${me.phone ? `<a class="btn ghost magnetic" href="sms:${esc(me.phone.replace(/[^\d+]/g, ""))}">Text me</a>` : ""}
+          ${me.phone ? `<a class="btn ghost magnetic" href="sms:${tel}">Text me</a>` : ""}
           <a class="btn ghost magnetic down" href="${resumeHref}"${hasPdf ? " download" : ""}>${esc(cta.transitional)}</a>
         </div>
         <div class="mail" data-reveal style="--d:.24">
-          <a class="addr" href="${mailto}">${esc(me.email)}</a>
-          <button class="pill" type="button" data-copy="${esc(me.email)}">Copy</button>
-          <a class="pill" href="/maxwell-wovchko.vcf" download>Save contact</a>
+          <div class="line"><a class="addr" href="${mailto}">${esc(me.email)}</a><button class="pill" type="button" data-copy="${esc(me.email)}" data-done="Email address copied" aria-label="Copy email address">Copy</button></div>
+          ${me.phone ? `<div class="line"><a class="addr" href="tel:${tel}">${esc(me.phone)}</a><button class="pill" type="button" data-copy="${esc(me.phone)}" data-done="Phone number copied" aria-label="Copy phone number">Copy</button></div>` : ""}
+          <a class="pill save" href="/maxwell-wovchko.vcf" download>Save contact</a>
           <span class="sr" id="copy-status" aria-live="polite"></span>
         </div>
         <ul class="socials" data-reveal style="--d:.3">${me.links
@@ -305,7 +311,7 @@ write("", home);
 /* ------------------------------------------------------------------ */
 /* References                                                          */
 /* ------------------------------------------------------------------ */
-const miniFoot = `<footer class="mini-foot"><div class="in"><span>© ${year} ${esc(me.name)} · ${esc(me.city)}</span><span><a href="/">Home</a> · <a href="/resume">Résumé</a> · <a href="${mailto}">${esc(me.email)}</a></span></div></footer>`;
+const miniFoot = `<footer class="mini-foot"><div class="in"><span>© ${year} ${esc(me.name)} · ${esc(me.city)}</span><span><a href="/">Home</a> · <a href="/resume">Résumé</a> · <a href="${mailto}">${esc(me.email)}</a>${me.phone ? ` · <a href="tel:${tel}">${esc(me.phone)}</a>` : ""}</span></div></footer>`;
 
 write(
   "references/",
@@ -320,7 +326,7 @@ ${nav}
     <ul class="refs">
       ${references
         .map((r, i) => {
-          const contact = [r.phone ? `<a href="tel:${esc(r.phone.replace(/[^\d+]/g, ""))}">${esc(r.phone)}</a>` : "", r.email ? `<a href="mailto:${esc(r.email)}">${esc(r.email)}</a>` : ""]
+          const contact = [r.phone ? `<a href="tel:${telOf(r.phone)}">${esc(r.phone)}</a>` : "", r.email ? `<a href="mailto:${esc(r.email)}">${esc(r.email)}</a>` : ""]
             .filter(Boolean)
             .join(" · ");
           return `<li class="ref" data-reveal style="--d:${(i * 0.06).toFixed(2)}">
@@ -410,7 +416,7 @@ ${nav}
     </div>
     <ul class="r-contact">
       <li><a href="mailto:${esc(me.email)}">${esc(me.email)}</a></li>
-      ${me.phone ? `<li>${esc(me.phone)}</li>` : ""}
+      ${me.phone ? `<li><a href="tel:${tel}">${esc(me.phone)}</a></li>` : ""}
       <li><a href="${site.url}">${esc(site.url.replace(/^https?:\/\//, ""))}</a></li>
       <li>${esc(me.city)}</li>
     </ul>
@@ -504,7 +510,7 @@ const vcf = [
   "ORG:DarkDorms",
   "TITLE:Founder",
   `EMAIL;TYPE=INTERNET:${me.email}`,
-  me.phone ? `TEL;TYPE=CELL:${me.phone}` : "",
+  me.phone ? `TEL;TYPE=CELL:${tel}` : "",
   `URL:${site.url}`,
   "ADR;TYPE=HOME:;;;Tulsa;OK;;USA",
   "NOTE:Student founder at Oral Roberts University\\, Class of 2030.",

@@ -140,7 +140,7 @@
       var done = function () {
         btn.textContent = "Copied";
         btn.classList.add("ok");
-        if (live) live.textContent = "Email address copied";
+        if (live) live.textContent = btn.getAttribute("data-done") || "Copied";
         setTimeout(function () {
           btn.textContent = label;
           btn.classList.remove("ok");

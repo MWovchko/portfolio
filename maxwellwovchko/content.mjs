@@ -16,7 +16,7 @@ export const me = {
   name: "Maxwell Wovchko",
   first: "Maxwell",
   email: "maxwell@wovchko.com",
-  phone: "", // add a number like "(615) 555-0123" to show a "Text me" button and put it in the contact file
+  phone: "(615) 489-2542", // shows a "Text me" button and the number in the contact section, résumé and contact file
   city: "Tulsa, Oklahoma",
   hometown: "Brentwood, Tennessee",
   links: [

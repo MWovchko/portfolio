@@ -282,7 +282,9 @@ html:not(.js) .beat { position: relative; opacity: 1; transform: none; margin-bo
 .cta .btn:hover { --bg: var(--peach-2); }
 .cta .btn.ghost { --bg: transparent; --fg: var(--night-text); border-color: rgba(244, 239, 255, 0.3); }
 .cta .btn.ghost:hover { border-color: var(--night-text); }
-.mail { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--night-line); }
+.mail { display: grid; grid-template-columns: max-content max-content; align-items: center; justify-content: start; gap: 12px 18px; margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--night-line); }
+.mail .line { display: contents; }
+.mail .save { grid-column: 1; justify-self: start; margin-top: 6px; }
 .mail .addr { font: 400 clamp(24px, 2.6vw, 34px)/1.1 var(--serif); letter-spacing: -0.015em; text-decoration: none; }
 .mail .addr:hover { color: var(--peach); }
 .pill { padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(244, 239, 255, 0.3); background: transparent; color: var(--night-text); font: 600 13px/1 var(--sans); text-decoration: none; cursor: pointer; transition: border-color 0.2s, background-color 0.2s, color 0.2s; }
