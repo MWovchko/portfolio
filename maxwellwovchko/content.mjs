@@ -1,15 +1,16 @@
 // Everything personal on the site lives in this file.
 // Edit it, then run `node build.mjs` (Vercel runs it on every deploy).
 //
-// The site follows the StoryBrand framework: the visitor is the hero, Maxwell is the guide.
-// Each block below is labeled with the part of the story it plays.
+// What the site is: a short "get to know me" page Maxwell can hand to people.
+// Who he is, what he has done, his résumé and how to reach him.
+// It is not a job pitch, so keep out "looking for work", "hire me" and internship asks.
 
 export const site = {
   // Public address. Change it when maxwellwovchko.com (or another domain) is connected.
   url: "https://maxwellwovchko.vercel.app",
   title: "Maxwell Wovchko",
   description:
-    "College freshman at Oral Roberts University who shows up prepared, does the work and keeps people posted. Looking for a Summer 2027 internship or part-time work.",
+    "Freshman at Oral Roberts University, founder of DarkDorms and snare drummer. Maxwell’s story, timeline, résumé and contact info.",
 };
 
 export const me = {
@@ -26,32 +27,37 @@ export const me = {
   ],
 };
 
-// Controlling idea (StoryBrand 2.0): the one line everything else has to support.
-export const controllingIdea = "Show up prepared. Finish what you start.";
+// The line on the spinning badge next to the photo.
+export const motto = "Show up prepared. Finish what you start.";
 
-// HEADER: what I offer, how it makes your life better, what to do next.
+// Top of the page.
 export const hero = {
-  hello: "Hi, I\u2019m Maxwell.",
-  headline: ["You bring the goal.", "I\u2019ll bring the", "follow-through."],
-  highlight: "follow-through.",
-  sub: "I’m a freshman at Oral Roberts University looking for an internship or part‑time job. I show up prepared and keep you posted, so you never have to chase me.",
-  availability: "Open to internships for Summer 2027 and part\u2011time work now",
-  proof: ["ORU freshman, Class of 2030", "Founder, DarkDorms", "Snare, Colt Cadets (DCI)"],
+  hello: "Hi, I’m Maxwell.",
+  headline: ["College student,", "founder and"],
+  highlight: "drummer.",
+  sub: "I’m a freshman at Oral Roberts University from Brentwood, Tennessee. I started a business my first semester and toured with a drum corps in 2025. Here’s my story, my résumé and how to reach me.",
+  now: "Right now: freshman year at ORU in Tulsa, Oklahoma",
+  facts: ["ORU, Class of 2030", "Founder, DarkDorms", "Snare, Colt Cadets (DCI)"],
   tieNote: "yes, the tie matches the website",
 };
 
-// PROBLEM + STAKES: the villain is flakiness.
-export const problem = {
-  label: "Sound familiar?",
-  lines: ["Someone says “I’ve got it.”", "Then the deadline shows up, and they don’t."],
-  costs: ["Missed deadlines", "Reminder texts", "Redoing it yourself"],
-  philosophy:
-    "Working with someone who does what they said they’d do shouldn’t be rare. That’s the bar I hold myself to.",
+// About me.
+export const about = {
+  label: "About me",
+  lines: ["From Brentwood, Tennessee,", "now in Tulsa for college."],
+  circle: "Tulsa", // word in the second line that gets a hand-drawn circle
+  facts: [
+    ["Studying at", "Oral Roberts University"],
+    ["Building", "DarkDorms"],
+    ["Playing", "Snare, drum set and cajon"],
+    ["Into", "Running, sunsets and long conversations"],
+  ],
+  note: "In drum corps, if one person is off, the whole line hears it. That summer taught me to be the one who’s ready, and I’ve carried it into everything since.",
 };
 
-// GUIDE, part 1: one real story that proves it (DarkDorms).
+// The DarkDorms story (scroll slides the strip under the door).
 export const story = {
-  label: "Case in point",
+  label: "My first business",
   beats: [
     {
       title: "The hallway lights in my dorm never turn off.",
@@ -74,53 +80,61 @@ export const story = {
   link: { label: "darkdorms.com", href: "https://darkdorms.com" },
 };
 
-// GUIDE, part 2: empathy + authority.
-export const record = {
-  label: "Track record",
-  title: "Proof, not promises.",
-  empathy:
-    "In drum corps, if one person is off, the whole line hears it. That summer taught me to be the one who’s ready, and I’ve carried it into everything since.",
+// Timeline, newest first.
+export const timeline = {
+  label: "Timeline",
+  title: "What I’ve done so far.",
+  intro: "School, a business, a summer on tour and a few stages in between. Newest first.",
   items: [
     {
+      when: "Fall 2026 – now",
       kind: "School",
       role: "Freshman",
       org: "Oral Roberts University",
-      when: "2026 – 2030",
       where: "Tulsa, OK",
-      proof: "Full-time student, Class of 2030. Taking a full course load while running DarkDorms on the side.",
+      detail: "Class of 2030. Taking a full course load while running DarkDorms on the side.",
     },
     {
+      when: "Fall 2026 – now",
       kind: "Business",
       role: "Founder",
       org: "DarkDorms",
-      when: "2026 – now",
-      proof: "Took a dorm-room problem to paid preorders in my first semester. I handle the product, pricing, website, checkout and customer care.",
+      where: "Tulsa, OK",
+      detail: "Took a dorm-room problem to paid preorders in my first semester. I handle the product, pricing, website, checkout and customer care.",
     },
     {
-      kind: "Service",
-      role: "Student Volunteer Intern",
-      org: "Church of the City",
-      when: "", // add the years, e.g. "2024 – 2025"
-      where: "Franklin, TN",
-      proof: "Served on the volunteer teams behind weekend services and events, and saw how a big team runs the same event well every week.",
-    },
-    {
+      when: "Summer 2025",
       kind: "Music",
       role: "Snare, percussion section",
       org: "Colt Cadets Drum & Bugle Corps",
-      when: "Summer 2025",
       where: "DCI Open Class",
-      proof: "Earned my spot by audition and toured the season, rehearsing ten-plus hours a day.",
+      detail: "Earned my spot by audition and toured the season, rehearsing ten-plus hours a day.",
     },
     {
+      when: "2025",
       kind: "Music",
       role: "Cajon",
       org: "The Anointing Co.",
-      when: "2025",
       where: "Franklin, TN",
-      proof: "Played live at the brand’s events and gatherings.",
+      detail: "Played live at the brand’s events and gatherings.",
+    },
+    {
+      when: "Before college", // replace with the years, e.g. "2024 – 2025"
+      kind: "Service",
+      role: "Student Volunteer Intern",
+      org: "Church of the City",
+      where: "Franklin, TN",
+      detail: "Served on the volunteer teams behind weekend services and events, and saw how a big team runs the same event well every week.",
     },
   ],
+};
+
+// Résumé section on the home page (the preview image and PDF come from /resume).
+export const resumeSection = {
+  label: "Résumé",
+  title: "The one-page version.",
+  body: "Everything on this page, on one sheet of paper. Easy to print, save or pass along.",
+  skillsLabel: "skills:",
   skills: [
     "Sales and customer care",
     "Pricing and Stripe checkout",
@@ -129,35 +143,20 @@ export const record = {
     "Event teams",
     "Snare, drum set and cajon",
   ],
+  note: "fits on one page",
 };
 
-// PLAN: three steps, plus an agreement plan (my promises).
-export const plan = {
-  label: "How it works",
-  title: "Three steps. No chasing.",
-  steps: [
-    { title: "Send me a note", body: "Tell me about the internship, the job or the team. Email or text, whichever is easier." },
-    { title: "We talk for 15 minutes", body: "A quick call or coffee. You tell me what the role needs, and I’ll be honest about what I can bring." },
-    { title: "I show up ready", body: "I come prepared and ready to learn, and you hear how things are going before you have to ask." },
-  ],
-  promises: ["I tell you the truth about what I can do", "I keep you posted", "I finish what I start"],
+// Contact section at the bottom.
+export const contact = {
+  label: "Contact",
+  title: "Let’s stay in touch.",
+  body: "Text or email me anytime. Save my contact card so you have it handy.",
 };
 
-// CALL TO ACTION + SUCCESS.
-export const cta = {
-  label: "Let’s talk",
-  title: "Have a spot on your team?",
-  success:
-    "Picture someone on your team you never have to chase: prepared on day one and still going strong at the end of the summer. It starts with a quick note.",
-  direct: "Email me",
-  transitional: "Download my résumé",
-};
-
-// One-page résumé (also the downloadable PDF).
+// One-page résumé (the /resume page and the downloadable PDF).
 export const resume = {
   summary:
     "Freshman at Oral Roberts University, Class of 2030. I started DarkDorms in my first semester and marched snare with a DCI drum corps. I show up prepared, do the work and keep people posted.",
-  lookingFor: "A Summer 2027 internship or a part-time job during the school year, especially in business, entrepreneurship or technology.",
   experience: [
     {
       title: "Founder",
@@ -166,23 +165,13 @@ export const resume = {
       date: "2026 – Present",
       points: [
         "Designed and launched a light-blocking door strip for dorm rooms, from idea to paid preorders in my first semester.",
-        "Built the website and Stripe checkout, set pricing and the refund policy, and set up delivery to students\u2019 rooms within 24 hours.",
-      ],
-    },
-    {
-      title: "Student Volunteer Intern",
-      org: "Church of the City",
-      place: "Franklin, TN",
-      date: "",
-      points: [
-        "Served on the volunteer teams behind weekend services and events.",
-        "Learned how a large team plans, sets up and runs an event week after week.",
+        "Built the website and Stripe checkout, set pricing and the refund policy, and set up delivery to students’ rooms within 24 hours.",
       ],
     },
     {
       title: "Snare, percussion section",
-      org: "Colt Cadets Drum & Bugle Corps (DCI Open Class)",
-      place: "Touring",
+      org: "Colt Cadets Drum & Bugle Corps",
+      place: "DCI Open Class · On tour",
       date: "Summer 2025",
       points: [
         "Earned a spot by audition and toured the DCI summer season.",
@@ -195,6 +184,16 @@ export const resume = {
       place: "Franklin, TN",
       date: "2025",
       points: ["Played live at the brand’s events and gatherings."],
+    },
+    {
+      title: "Student Volunteer Intern",
+      org: "Church of the City",
+      place: "Franklin, TN",
+      date: "", // add the years
+      points: [
+        "Served on the volunteer teams behind weekend services and events.",
+        "Learned how a large team plans, sets up and runs an event week after week.",
+      ],
     },
   ],
   education: [{ school: "Oral Roberts University", detail: "Freshman, Class of 2030", place: "Tulsa, OK", date: "2026 – 2030" }],

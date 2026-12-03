@@ -1,5 +1,5 @@
-// Renders the résumé PDF and the link-preview image from the built site.
-// Run `npm run render` after changing content.mjs, then commit the two files in assets/.
+// Renders the résumé PDF, the résumé preview picture and the link-preview image from the built site.
+// Run `npm run render` after changing content.mjs, then commit the three files in assets/.
 // Needs Playwright (npm i -g playwright && npx playwright install chromium) on your computer.
 // Vercel never runs this; it only runs build.mjs and uses the committed files.
 const { chromium } = require("playwright");
@@ -45,6 +45,20 @@ const server = http.createServer((req, res) => {
       preferCSSPageSize: true,
     });
 
+    // A picture of the printed page for the résumé section on the home page.
+    // Letter is 816x1056 CSS px; the body padding stands in for the print margins.
+    const preview = await browser.newPage({ viewport: { width: 816, height: 1056 }, deviceScaleFactor: 1.25 });
+    await preview.goto(base + "/resume/", { waitUntil: "networkidle" });
+    await preview.emulateMedia({ media: "print" });
+    await preview.addStyleTag({ content: "body{padding:.5in .6in !important;background:#fff}" });
+    await preview.evaluate(() => document.fonts.ready);
+    await preview.screenshot({
+      path: path.join(root, "assets/resume-preview.jpg"),
+      type: "jpeg",
+      quality: 86,
+      clip: { x: 0, y: 0, width: 816, height: 1056 },
+    });
+
     const og = await browser.newPage({ viewport: { width: 1200, height: 630 } });
     await og.goto(base + "/og/", { waitUntil: "networkidle" });
     await og.evaluate(() => document.fonts.ready);
@@ -53,5 +67,5 @@ const server = http.createServer((req, res) => {
     await browser.close();
     server.close();
   }
-  console.log("rendered assets/maxwell-wovchko-resume.pdf and assets/og.jpg");
+  console.log("rendered assets/maxwell-wovchko-resume.pdf, assets/resume-preview.jpg and assets/og.jpg");
 })();

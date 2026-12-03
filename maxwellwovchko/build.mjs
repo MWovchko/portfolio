@@ -2,7 +2,7 @@
 // Pages: / (home), /references, /resume, /og (used to render the share image), 404.
 import { mkdirSync, writeFileSync, readFileSync, copyFileSync, rmSync, readdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
-import { site, me, hero, problem, story, record, plan, cta, resume, references } from "./content.mjs";
+import { site, me, motto, hero, about, story, timeline, resumeSection, contact, resume, references } from "./content.mjs";
 
 const root = new URL("./", import.meta.url).pathname;
 const OUT = root + "site/";
@@ -27,7 +27,8 @@ const write = (path, html) => {
 };
 const RESUME_PDF = "/assets/maxwell-wovchko-resume.pdf";
 const hasPdf = existsSync(root + "assets/maxwell-wovchko-resume.pdf");
-const resumeHref = hasPdf ? RESUME_PDF : "/resume";
+const RESUME_PREVIEW = "/assets/resume-preview.jpg";
+const hasPreview = existsSync(root + "assets/resume-preview.jpg");
 const mailto = `mailto:${me.email}?subject=${encodeURIComponent("Hi Maxwell")}`;
 // Phone links need the number in +1XXXXXXXXXX form.
 const telOf = (n = "") => {
@@ -81,22 +82,18 @@ const nav = `<nav class="nav" aria-label="Main">
   <div class="nav-in">
     <a class="brand" href="/"><i aria-hidden="true"></i>${esc(me.name)}</a>
     <div class="nav-links">
-      <a href="/#story">Story</a>
-      <a href="/#record">Track record</a>
-      <a href="/#how">How it works</a>
+      <a href="/#about">About</a>
+      <a href="/#story">DarkDorms</a>
+      <a href="/#timeline">Timeline</a>
+      <a href="/#resume">Résumé</a>
     </div>
-    <a class="btn small magnetic" href="/#contact">Let’s talk <span class="chip">${icon.right}</span></a>
+    <a class="btn small magnetic" href="/#contact">Contact <span class="chip">${icon.right}</span></a>
   </div>
 </nav>`;
 
 /* ------------------------------------------------------------------ */
 /* Home                                                                */
 /* ------------------------------------------------------------------ */
-const strike = (i) =>
-  `<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="${
-    ["M1 7 C 16 3, 30 10, 48 6 S 80 3, 99 6.5", "M1 6 C 20 9, 38 3, 56 6.5 S 84 9, 99 5", "M1 7.5 C 14 4.5, 34 9, 52 5.5 S 82 4, 99 7"][i % 3]
-  }"/></svg>`;
-
 const stars = [
   [30, 40, 1.6], [60, 120, 1.1], [24, 210, 1.3], [62, 300, 1], [40, 380, 1.4], [370, 30, 1.2], [396, 96, 1.6],
   [356, 190, 1], [392, 260, 1.3], [366, 340, 1.1], [150, 12, 1], [262, 8, 1.3], [210, 16, 0.9], [16, 300, 1],
@@ -143,7 +140,13 @@ const doorSvg = `<svg viewBox="0 0 420 520" role="img" aria-label="A dorm room d
 
 const annArrow = (d1, d2) => `<svg viewBox="0 0 70 40" aria-hidden="true"><path d="${d1}"/><path d="${d2}"/></svg>`;
 
-const home = `${head({ title: `${me.name} · College student at ORU`, path: "/" })}
+const circled = (text, word) => {
+  const i = word ? text.indexOf(word) : -1;
+  if (i < 0) return esc(text);
+  return `${esc(text.slice(0, i))}<span class="circled">${esc(word)}<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M10 24 C 6 10, 48 3, 80 7 C 99 10, 101 27, 82 33 C 58 40, 14 38, 6 27 C 2 21, 12 12, 30 9"/></svg></span>${esc(text.slice(i + word.length))}`;
+};
+
+const home = `${head({ title: `${me.name} · Student, founder, drummer`, path: "/" })}
 <body>
 ${nav}
 <main>
@@ -154,18 +157,18 @@ ${nav}
       <h1 class="display"><span class="ln" style="--i:0"><span>${esc(hero.headline[0])}</span></span><span class="ln" style="--i:1"><span>${esc(hero.headline[1])}</span></span><span class="ln" style="--i:2"><span><em>${esc(hero.highlight)}<span class="mk" aria-hidden="true"></span></em></span></span></h1>
       <p class="sub fade" style="--i:2">${esc(hero.sub)}</p>
       <div class="ctas fade" style="--i:3">
-        <a class="btn magnetic" href="#contact">Let’s talk <span class="chip">${icon.right}</span></a>
-        <a class="btn ghost magnetic" href="${resumeHref}"${hasPdf ? " download" : ""}>Download my résumé</a>
+        <a class="btn magnetic" href="#contact">Get in touch <span class="chip">${icon.right}</span></a>
+        <a class="btn ghost magnetic" href="#resume">See my résumé</a>
       </div>
-      <p class="status fade" style="--i:4"><span class="dot" aria-hidden="true"></span>${esc(hero.availability)}</p>
-      <ul class="proof fade" style="--i:5" aria-label="Highlights">${hero.proof.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+      <p class="status fade" style="--i:4"><span class="dot" aria-hidden="true"></span>${esc(hero.now)}</p>
+      <ul class="proof fade" style="--i:5" aria-label="Quick facts">${hero.facts.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
     </div>
     <div class="portrait">
       <div class="arch" aria-hidden="true"></div>
       <img src="/assets/maxwell-suit.webp" alt="Maxwell Wovchko in a dark suit and sage green tie" width="476" height="790" fetchpriority="high">
       <p class="tie-note" aria-hidden="true">${esc(hero.tieNote)}</p>
       <svg class="tie-arrow" viewBox="0 0 84 56" aria-hidden="true"><path pathLength="1" d="M78 4 C 72 24, 52 40, 8 46"/><path pathLength="1" d="M20 36 L7 46.5 L21 54"/></svg>
-      <button class="badge" type="button" aria-label="Show up prepared. Finish what you start.">
+      <button class="badge" type="button" aria-label="${esc(motto)}">
         <svg viewBox="0 0 124 124" aria-hidden="true"><defs><path id="ring" d="M62,62 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#ring" textLength="292">SHOW UP PREPARED · FINISH WHAT YOU START · </textPath></text></svg>
         <span class="core" aria-hidden="true">MW</span>
         <span class="tss" aria-hidden="true">ba-dum-tss!</span>
@@ -174,14 +177,14 @@ ${nav}
   </div>
 </header>
 
-<section class="problem" id="problem" aria-labelledby="problem-title">
+<section class="about" id="about" aria-labelledby="about-title">
   <div class="wrap">
-    <p class="eyebrow" data-reveal>${esc(problem.label)}</p>
-    <h2 class="display big" id="problem-title" data-reveal style="--d:.08"><span>${esc(problem.lines[0])}</span><span class="then">${esc(problem.lines[1])}</span></h2>
-    <ul class="costs" data-in aria-label="What that costs you">
-      ${problem.costs.map((c, i) => `<li class="cost" style="--i:${i}"><span>${esc(c)}</span>${strike(i)}</li>`).join("\n      ")}
-    </ul>
-    <p class="philo" data-reveal style="--d:.9">${esc(problem.philosophy)}</p>
+    <p class="eyebrow" data-reveal>${esc(about.label)}</p>
+    <h2 class="display big" id="about-title" data-reveal style="--d:.08"><span>${esc(about.lines[0])}</span><span class="then">${circled(about.lines[1], about.circle)}</span></h2>
+    <dl class="about-facts" data-in>
+      ${about.facts.map(([k, v], i) => `<div style="--i:${i}"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("\n      ")}
+    </dl>
+    <p class="philo" data-reveal style="--d:.2">${esc(about.note)}</p>
   </div>
 </section>
 
@@ -218,57 +221,57 @@ ${nav}
   </div>
 </section>
 
-<section class="record" id="record" aria-labelledby="record-title">
+<section class="record" id="timeline" aria-labelledby="timeline-title">
   <div class="wrap">
     <div class="rec-head">
       <div>
-        <p class="eyebrow" data-reveal>${esc(record.label)}</p>
-        <h2 class="display" id="record-title" data-reveal style="--d:.06">${esc(record.title)}</h2>
+        <p class="eyebrow" data-reveal>${esc(timeline.label)}</p>
+        <h2 class="display" id="timeline-title" data-reveal style="--d:.06">${esc(timeline.title)}</h2>
       </div>
-      <p class="empathy" data-reveal style="--d:.12">${esc(record.empathy)}</p>
+      <p class="empathy" data-reveal style="--d:.12">${esc(timeline.intro)}</p>
     </div>
     <ol class="rows">
-      ${record.items
-        .map((it, i) => {
-          const meta = [it.when, it.where].filter(Boolean).join(" · ");
-          return `<li class="row" data-reveal style="--d:${(i * 0.06).toFixed(2)}">
-        <p class="kind">${esc(it.kind)}</p>
-        <div><h3 class="role">${esc(it.role)}, <i>${esc(it.org)}</i></h3>${meta ? `<p class="meta">${esc(meta)}</p>` : ""}</div>
-        <p>${esc(it.proof)}</p>
-      </li>`;
-        })
+      ${timeline.items
+        .map(
+          (it, i) => `<li class="row${/now/i.test(it.when) ? " now" : ""}" data-reveal style="--d:${(i * 0.06).toFixed(2)}">
+        <p class="when"><span class="date">${esc(it.when)}</span><span class="kind">${esc(it.kind)}</span></p>
+        <div><h3 class="role">${esc(it.role)}, <i>${esc(it.org)}</i></h3>${it.where ? `<p class="meta">${esc(it.where)}</p>` : ""}</div>
+        <p>${esc(it.detail)}</p>
+      </li>`
+        )
         .join("\n      ")}
     </ol>
-    <ul class="skills" data-reveal aria-label="Skills">${record.skills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
     <div class="vouch" data-reveal>
-      <p>Want to hear it from someone else?</p>
+      <p>Want to hear from people who know me?</p>
       <a class="link-arrow" href="/references">See my references ${icon.right}</a>
     </div>
   </div>
 </section>
 
-<section class="plan" id="how" aria-labelledby="how-title">
-  <div class="wrap">
-    <p class="eyebrow" data-reveal>${esc(plan.label)}</p>
-    <h2 class="display" id="how-title" data-reveal style="--d:.06">${esc(plan.title)}</h2>
-    <div class="steps" data-in role="list">
-      <span class="track" aria-hidden="true"></span>
-      ${plan.steps
-        .map(
-          (s, i) => `<div class="step" role="listitem"><span class="num" style="--i:${i}" aria-hidden="true">${i + 1}</span><h3><span class="sr">Step ${i + 1}: </span>${esc(s.title)}</h3><p>${esc(s.body)}</p></div>`
-        )
-        .join("\n      ")}
+<section class="res" id="resume" aria-labelledby="resume-title">
+  <div class="wrap res-grid">
+    <div>
+      <p class="eyebrow" data-reveal>${esc(resumeSection.label)}</p>
+      <h2 class="display" id="resume-title" data-reveal style="--d:.06">${esc(resumeSection.title)}</h2>
+      <p class="res-lead" data-reveal style="--d:.12">${esc(resumeSection.body)}</p>
+      <div class="res-skills" data-reveal style="--d:.18">
+        <p class="lbl">${esc(resumeSection.skillsLabel)}</p>
+        <ul class="skills" aria-label="Skills">${resumeSection.skills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+      </div>
+      <div class="ctas" data-reveal style="--d:.24">
+        ${hasPdf ? `<a class="btn magnetic down" href="${RESUME_PDF}" download>Download PDF <span class="chip">${icon.down}</span></a>` : ""}
+        <a class="btn ghost magnetic" href="/resume">Open full résumé</a>
+      </div>
     </div>
-    <div class="promises" data-in>
-      <p class="lbl">my promise:</p>
-      <ul aria-label="My promise to you">
-      ${plan.promises
-        .map(
-          (p, i) => `<li style="--i:${i}"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 12.5 9.5 18 20 6"/></svg>${esc(p)}</li>`
-        )
-        .join("\n      ")}
-      </ul>
-    </div>
+    ${
+      hasPreview
+        ? `<div class="paper-wrap" data-reveal style="--d:.1">
+      <a class="paper" href="/resume" aria-label="Open Maxwell’s full résumé"><img src="${RESUME_PREVIEW}" alt="Preview of Maxwell Wovchko’s one-page résumé" width="1020" height="1320" loading="lazy"></a>
+      <p class="paper-note" aria-hidden="true">${esc(resumeSection.note)}</p>
+      <svg class="paper-arrow" viewBox="0 0 84 56" aria-hidden="true"><path pathLength="1" d="M6 6 C 14 30, 36 44, 76 46"/><path pathLength="1" d="M64 36 L77 46.5 L63 54"/></svg>
+    </div>`
+        : ""
+    }
   </div>
 </section>
 
@@ -277,13 +280,12 @@ ${nav}
     <div class="cta-grid">
       <div class="cta-photo" data-reveal><img src="/assets/maxwell-neon.jpg" alt="Portrait of Maxwell Wovchko lit in blue and coral" width="387" height="516" loading="lazy"></div>
       <div>
-        <p class="eyebrow" data-reveal>${esc(cta.label)}</p>
-        <h2 class="display" id="contact-title" data-reveal style="--d:.06">${esc(cta.title)}</h2>
-        <p class="success" data-reveal style="--d:.12">${esc(cta.success)}</p>
+        <p class="eyebrow" data-reveal>${esc(contact.label)}</p>
+        <h2 class="display" id="contact-title" data-reveal style="--d:.06">${esc(contact.title)}</h2>
+        <p class="success" data-reveal style="--d:.12">${esc(contact.body)}</p>
         <div class="ctas" data-reveal style="--d:.18">
-          <a class="btn magnetic" href="${mailto}">${esc(cta.direct)} <span class="chip">${icon.right}</span></a>
+          <a class="btn magnetic" href="${mailto}">Email me <span class="chip">${icon.right}</span></a>
           ${me.phone ? `<a class="btn ghost magnetic" href="sms:${tel}">Text me</a>` : ""}
-          <a class="btn ghost magnetic down" href="${resumeHref}"${hasPdf ? " download" : ""}>${esc(cta.transitional)}</a>
         </div>
         <div class="mail" data-reveal style="--d:.24">
           <div class="line"><a class="addr" href="${mailto}">${esc(me.email)}</a><button class="pill" type="button" data-copy="${esc(me.email)}" data-done="Email address copied" aria-label="Copy email address">Copy</button></div>
@@ -421,7 +423,6 @@ ${nav}
       <li>${esc(me.city)}</li>
     </ul>
   </header>
-  <section class="r-sec"><h2>Looking for</h2><p>${esc(resume.lookingFor)}</p></section>
   <section class="r-sec"><h2>Education</h2><div>${resume.education
     .map((e) => `<div class="r-item"><span class="when">${esc(e.date)}</span><h3>${esc(e.school)}</h3><p>${esc(e.detail)} · ${esc(e.place)}</p></div>`)
     .join("")}</div></section>
@@ -469,8 +470,8 @@ html,body{width:1200px;height:630px;overflow:hidden}
 <div class="og">
   <div>
     <p class="who">${esc(me.name)}</p>
-    <h1>You bring the goal.<br>I’ll bring the<br><em>follow-through.</em></h1>
-    <p class="meta">College freshman · Oral Roberts University</p>
+    <h1>${esc(hero.headline[0])}<br>${esc(hero.headline[1])}<br><em>${esc(hero.highlight)}</em></h1>
+    <p class="meta">Oral Roberts University · Class of 2030 · Tulsa, OK</p>
   </div>
   <div class="pic"><div class="a"></div><img src="/assets/maxwell-suit.webp" alt=""></div>
 </div>
@@ -513,7 +514,7 @@ const vcf = [
   me.phone ? `TEL;TYPE=CELL:${tel}` : "",
   `URL:${site.url}`,
   "ADR;TYPE=HOME:;;;Tulsa;OK;;USA",
-  "NOTE:Class of 2030. Founder of DarkDorms. Looking for a Summer 2027 internship or part-time work.",
+  "NOTE:Class of 2030. Founder of DarkDorms.",
   "END:VCARD",
 ]
   .filter(Boolean)
