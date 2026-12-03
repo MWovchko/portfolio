@@ -317,14 +317,14 @@ const miniFoot = `<footer class="mini-foot"><div class="in"><span>© ${year} ${e
 
 write(
   "references/",
-  `${head({ title: `References · ${me.name}`, desc: `People who have worked with ${me.name} and agreed to talk about it.`, path: "/references" })}
+  `${head({ title: `References · ${me.name}`, desc: `${me.name}’s references, from people who have worked with or known ${me.first} for several years.`, path: "/references" })}
 <body>
 ${nav}
 <main class="page">
   <div class="wrap">
     <p class="eyebrow" data-reveal>References</p>
     <h1 class="display" data-reveal style="--d:.06">Don’t just take my word for it.</h1>
-    <p class="lead" data-reveal style="--d:.12">These people have worked with me and agreed to talk about it. Reach out to them directly, or email me and I’ll make the introduction.</p>
+    <p class="lead" data-reveal style="--d:.12">The following people have worked with me or known me for several years; reach out to them if you have any questions about me!</p>
     <ul class="refs">
       ${references
         .map((r, i) => {
