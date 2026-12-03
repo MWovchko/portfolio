@@ -424,12 +424,12 @@ ${nav}
     </ul>
   </header>
   <section class="r-sec"><h2>Education</h2><div>${resume.education
-    .map((e) => `<div class="r-item"><span class="when">${esc(e.date)}</span><h3>${esc(e.school)}</h3><p>${esc(e.detail)} · ${esc(e.place)}</p></div>`)
+    .map((e) => `<div class="r-item"><span class="when">${esc(e.date)}</span><h3>${esc(e.school)}</h3><p>${esc([e.detail, e.place].filter(Boolean).join(" · "))}</p></div>`)
     .join("")}</div></section>
   <section class="r-sec"><h2>Experience</h2><div>
     ${resume.experience
       .map(
-        (x) => `<div class="r-item">${x.date ? `<span class="when">${esc(x.date)}</span>` : ""}<h3>${esc(x.title)}, <i>${esc(x.org)}</i></h3><p class="place">${esc(x.place)}</p><ul>${x.points
+        (x) => `<div class="r-item">${x.date ? `<span class="when">${esc(x.date)}</span>` : ""}<h3>${esc(x.title)}, <i>${esc(x.org)}</i></h3>${x.place ? `<p class="place">${esc(x.place)}</p>` : ""}<ul>${x.points
           .map((p) => `<li>${esc(p)}</li>`)
           .join("")}</ul></div>`
       )

@@ -22,7 +22,6 @@ export const me = {
   hometown: "Brentwood, Tennessee",
   links: [
     { label: "Instagram", href: "https://www.instagram.com/maxwellwovchko/" },
-    { label: "GitHub", href: "https://github.com/MWovchko" },
     { label: "DarkDorms", href: "https://darkdorms.com" },
   ],
 };
@@ -80,20 +79,12 @@ export const story = {
   link: { label: "darkdorms.com", href: "https://darkdorms.com" },
 };
 
-// Timeline, newest first.
+// Timeline, newest first (by when each thing started).
 export const timeline = {
   label: "Timeline",
   title: "What I’ve done so far.",
-  intro: "School, a business, a summer on tour and a few stages in between. Newest first.",
+  intro: "School, a business, a restaurant job, a summer on tour and some volunteering. Newest first.",
   items: [
-    {
-      when: "Fall 2026 – now",
-      kind: "School",
-      role: "Freshman",
-      org: "Oral Roberts University",
-      where: "Tulsa, OK",
-      detail: "Class of 2030. Taking a full course load while running DarkDorms on the side.",
-    },
     {
       when: "Fall 2026 – now",
       kind: "Business",
@@ -103,28 +94,52 @@ export const timeline = {
       detail: "Took a dorm-room problem to paid preorders in my first semester. I handle the product, pricing, website, checkout and customer care.",
     },
     {
+      when: "Fall 2026 – now",
+      kind: "School",
+      role: "Freshman",
+      org: "Oral Roberts University",
+      where: "Tulsa, OK",
+      detail: "Class of 2030. Taking a full course load while running DarkDorms on the side.",
+    },
+    {
+      when: "May 2026",
+      kind: "School",
+      role: "High school diploma",
+      org: "summa cum laude",
+      where: "",
+      detail: "Graduated with the highest honors, then headed to Tulsa for college.",
+    },
+    {
+      when: "Jan – May 2026",
+      kind: "Music",
+      role: "Volunteer cajon player",
+      org: "The Anointing Co.",
+      where: "Franklin, TN",
+      detail: "Played live at the brand’s events and gatherings.",
+    },
+    {
+      when: "Sept 2025 – now",
+      kind: "Work",
+      role: "Host, food runner and server",
+      org: "Chili’s",
+      where: "",
+      detail: "Three roles in one restaurant: greeting and seating guests, running food and waiting tables. I work there seasonally now.",
+    },
+    {
+      when: "Aug – Dec 2025",
+      kind: "Service",
+      role: "Student Volunteer Intern",
+      org: "Church of the City",
+      where: "Franklin, TN",
+      detail: "Served on the volunteer teams behind weekend services and events, and saw how a big team runs the same event well every week.",
+    },
+    {
       when: "Summer 2025",
       kind: "Music",
       role: "Snare, percussion section",
       org: "Colt Cadets Drum & Bugle Corps",
       where: "DCI Open Class",
       detail: "Earned my spot by audition and toured the season, rehearsing ten-plus hours a day.",
-    },
-    {
-      when: "2025",
-      kind: "Music",
-      role: "Cajon",
-      org: "The Anointing Co.",
-      where: "Franklin, TN",
-      detail: "Played live at the brand’s events and gatherings.",
-    },
-    {
-      when: "Before college", // replace with the years, e.g. "2024 – 2025"
-      kind: "Service",
-      role: "Student Volunteer Intern",
-      org: "Church of the City",
-      where: "Franklin, TN",
-      detail: "Served on the volunteer teams behind weekend services and events, and saw how a big team runs the same event well every week.",
     },
   ],
 };
@@ -141,6 +156,7 @@ export const resumeSection = {
     "Websites and landing pages",
     "AI tools",
     "Event teams",
+    "Hosting and serving",
     "Snare, drum set and cajon",
   ],
   note: "fits on one page",
@@ -169,6 +185,30 @@ export const resume = {
       ],
     },
     {
+      title: "Host, food runner and server",
+      org: "Chili’s",
+      place: "",
+      date: "Sept 2025 – Present (seasonal)",
+      points: ["Greeted and seated guests, ran food and waited tables."],
+    },
+    {
+      title: "Volunteer cajon player",
+      org: "The Anointing Co.",
+      place: "Franklin, TN",
+      date: "Jan – May 2026",
+      points: ["Played live at the brand’s events and gatherings."],
+    },
+    {
+      title: "Student Volunteer Intern",
+      org: "Church of the City",
+      place: "Franklin, TN",
+      date: "Aug – Dec 2025",
+      points: [
+        "Served on the volunteer teams behind weekend services and events.",
+        "Learned how a large team plans, sets up and runs an event week after week.",
+      ],
+    },
+    {
       title: "Snare, percussion section",
       org: "Colt Cadets Drum & Bugle Corps",
       place: "DCI Open Class · On tour",
@@ -178,25 +218,11 @@ export const resume = {
         "Rehearsed ten-plus hours a day as part of a section that has to move as one.",
       ],
     },
-    {
-      title: "Cajon",
-      org: "The Anointing Co.",
-      place: "Franklin, TN",
-      date: "2025",
-      points: ["Played live at the brand’s events and gatherings."],
-    },
-    {
-      title: "Student Volunteer Intern",
-      org: "Church of the City",
-      place: "Franklin, TN",
-      date: "", // add the years
-      points: [
-        "Served on the volunteer teams behind weekend services and events.",
-        "Learned how a large team plans, sets up and runs an event week after week.",
-      ],
-    },
   ],
-  education: [{ school: "Oral Roberts University", detail: "Freshman, Class of 2030", place: "Tulsa, OK", date: "2026 – 2030" }],
+  education: [
+    { school: "Oral Roberts University", detail: "Freshman, Class of 2030", place: "Tulsa, OK", date: "2026 – 2030" },
+    { school: "High school diploma", detail: "Graduated summa cum laude", place: "", date: "May 2026" },
+  ],
   skills: {
     Business: "Starting and running a small business, sales and customer service, pricing, Stripe payments",
     Tech: "Websites and landing pages, AI tools, problem solving",
